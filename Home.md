@@ -2,4 +2,4 @@ This GitHub project contains the card definition for a special card that explain
 
 This wiki provides a deeper dive into card implementation.
 
-[Composer](./Composer.md)
+[Composer](./Composer)
