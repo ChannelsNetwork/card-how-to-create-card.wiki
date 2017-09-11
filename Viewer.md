@@ -63,6 +63,8 @@ Each table has a name and appears within the corresponding data-bound state prop
 
 In some cases, you may want to update a specific member of a record without having to replace the entire record.  This may be important, for example, to avoid certain race conditions.  You can use `this.setSharedStateRecordField` or `this.incrementSharedStateRecordField` for this purpose.  (Likewise, you can also do `this.setUserStateRecordField` and `this.incrementSharedStateRecordField`.) You can use `increment` when the field is a number.
 
+Note that arrays are like special properties, and therefore table names must not conflict with property names within the same set of state (user or shared).
+
 # API
 
 To summarize:
