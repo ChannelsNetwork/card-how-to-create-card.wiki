@@ -31,7 +31,11 @@ There are two `<link>` tags at the top to import dependencies.  Then there is a 
 
 The `CardSampleComposer` class is the code behind the composer component.  You'll see that it extends `PolymerChannelsCardComposer` which is base class that makes it easy for the composer to interact with the Channels client.  In this trivial example, when the user composing a card clicks on the button, the `onSendClick` method is called which calls `this.send` on the base class, passing in the state information to be given to each viewer component when it is instantiated.  In this example, it contains one string property called `text` with some canned data.
 
-In a more realistic example, the data passed to the `this.send()` method will be populated based on information that is provided by the user composing the card.  For example, the `<template>` might contain a textbox whose value is used as part of the initial state information.
+## Initial State
+
+In a more realistic example, the data passed to the `this.send()` method will be populated based on information that is provided by the user composing the card.  For example, the `<template>` might contain a textbox whose value is used as part of the initial state information.  Whatever is included in the call to `this.send` will be used to initialize the sharedState property for this card.  When each viewer is instantiated, it is initialized with the sharedState for the card at that time.  (It is possible for viewers to update this state as well.)
+
+## Files
 
 In some cases, the composer may want to include files as part of the initial state.  For the example, the user composing the card might provide a photo or video.  These files cannot be stored directly in the initial state information.  Instead, the composer component can use another API on the base class to upload a file.  This will return a URL that can be included in the state information.  For example, suppose there is an `<input type="text">` tag in the `<template>`.
 
@@ -44,4 +48,18 @@ this.upload(f).then((url) => {
 
 The `<input>` element provides an array of files that the user has selected.  The first of these is passed to `this.upload()` which returns a Promise when that file has been uploaded and provides the URL where that file can be fetched by anyone with that URL.  This URL is included in the state information that is passed to `this.send()`.
 
+## Card Common State
+
+When a card appears in a Channel user's feed, it presents certain information such as a title, text, image, etc.  If the composer does not provide this information, then the user who is posting the card will be asked for it before finishing the post operation.  The composer can provide some or all of this information by calling `this.setCardInfo`, passing in an object containing some or all of that information.  For example:
+
+```javascript
+this.setCardInfo({
+   title:  "Vacation Photos",
+   text: "You're gonna love these!",
+   imageUrl: "https://...",
+   skipConfirm: true
+});
+```
+
+The `skipConfirm` flag, if true, tells Channels that the information about the card has already been provided by the composer and Channels doesn't need to ask the user for this information.
 
