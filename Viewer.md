@@ -65,7 +65,7 @@ In some cases, you may want to update a specific member of a record without havi
 
 Note that arrays are like special properties, and therefore table names must not conflict with property names within the same set of state (user or shared).
 
-# API
+# State-Related API
 
 To summarize:
 
@@ -97,3 +97,16 @@ onUserStateTableUpdated(tableName, recordId) {
 }
 
 ```
+
+## Identity
+
+The viewer is able to find out information about the current user.  This can be valuable, for example, on a multi-user game card where you want to identify each player.
+
+## Media
+
+TBD
+
+## Location
+
+TBD
+
